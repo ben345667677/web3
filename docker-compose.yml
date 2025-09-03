@@ -1,0 +1,64 @@
+version: '3.8'
+
+services:
+  # Web application container
+  web:
+    build: .
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
+    environment:
+      - DB_HOST=db
+      - DB_PORT=3306
+      - DB_NAME=devlearn_db
+      - DB_USER=devlearn_user
+      - DB_PASSWORD=devlearn_password
+      - JWT_SECRET=your-super-secret-jwt-key-change-in-production
+    volumes:
+      - .:/app
+      - /app/node_modules
+    networks:
+      - devlearn-network
+    restart: unless-stopped
+
+  # MySQL database container
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: devlearn_db
+      MYSQL_USER: devlearn_user
+      MYSQL_PASSWORD: devlearn_password
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./database/init.sql:/docker-entrypoint-initdb.d/init.sql
+    networks:
+      - devlearn-network
+    restart: unless-stopped
+    command: --default-authentication-plugin=mysql_native_password
+
+  # phpMyAdmin for database management (optional)
+  phpmyadmin:
+    image: phpmyadmin/phpmyadmin
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+      PMA_USER: devlearn_user
+      PMA_PASSWORD: devlearn_password
+    ports:
+      - "8080:80"
+    depends_on:
+      - db
+    networks:
+      - devlearn-network
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
+
+networks:
+  devlearn-network:
+    driver: bridge

@@ -1,0 +1,867 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>התחברות - DevLearn Hub</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --error-gradient: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --glass-bg: rgba(255, 255, 255, 0.25);
+            --glass-border: rgba(255, 255, 255, 0.18);
+            --text-primary: #1a202c;
+            --text-secondary: #64748b;
+            --text-light: rgba(255, 255, 255, 0.9);
+            --shadow-soft: 0 8px 32px rgba(31, 38, 135, 0.37);
+            --shadow-strong: 0 15px 35px rgba(0, 0, 0, 0.1);
+            --border-radius: 16px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--primary-gradient);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            direction: rtl;
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            animation: backgroundMove 20s linear infinite;
+            z-index: -1;
+        }
+
+        @keyframes backgroundMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(-10px, -10px); }
+        }
+
+        /* Floating Elements */
+        .floating-element {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .floating-element:nth-child(1) {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 120px;
+            height: 120px;
+            top: 20%;
+            right: 15%;
+            animation-delay: 2s;
+        }
+
+        .floating-element:nth-child(3) {
+            width: 60px;
+            height: 60px;
+            bottom: 20%;
+            left: 20%;
+            animation-delay: 4s;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-20px) rotate(180deg); }
+        }
+
+        .login-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            box-shadow: var(--shadow-soft);
+            width: 100%;
+            max-width: 450px;
+            padding: 48px 40px;
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition);
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .login-container:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(31, 38, 135, 0.4);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+            animation: fadeInDown 0.8s ease-out 0.2s both;
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: var(--primary-gradient);
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 16px;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .logo-icon i {
+            font-size: 28px;
+            color: white;
+        }
+
+        .logo h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .logo p {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 16px;
+            font-weight: 400;
+        }
+
+        .form-title {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-light);
+            text-align: center;
+            margin-bottom: 32px;
+            position: relative;
+            animation: fadeIn 0.8s ease-out 0.4s both;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .form-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 60px;
+            height: 3px;
+            background: var(--secondary-gradient);
+            border-radius: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 28px;
+            position: relative;
+            animation: slideInRight 0.6s ease-out both;
+        }
+
+        .form-group:nth-child(2) { animation-delay: 0.1s; }
+        .form-group:nth-child(3) { animation-delay: 0.2s; }
+        .form-group:nth-child(4) { animation-delay: 0.3s; }
+        .form-group:nth-child(5) { animation-delay: 0.4s; }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-bottom: 8px;
+            font-size: 14px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .input-container {
+            position: relative;
+        }
+
+        .input-icon {
+            position: absolute;
+            right: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 18px;
+            z-index: 2;
+            transition: var(--transition);
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 16px 80px 16px 20px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            border-radius: 12px;
+            font-size: 16px;
+            color: white;
+            transition: var(--transition);
+            backdrop-filter: blur(10px);
+            font-weight: 500;
+        }
+
+        .form-group input:not([type="password"]) {
+            padding: 16px 50px 16px 20px;
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.6);
+            font-weight: 400;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: rgba(255, 255, 255, 0.8);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .form-group input:focus + .input-icon {
+            color: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .password-toggle {
+            transition: var(--transition);
+        }
+
+        .password-toggle:hover {
+            color: white !important;
+            transform: translateY(-50%) scale(1.1) !important;
+        }
+
+        .btn {
+            width: 100%;
+            padding: 18px;
+            background: var(--secondary-gradient);
+            color: white;
+            border: none;
+            border-radius: 12px;
+            font-size: 18px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            box-shadow: 0 8px 25px rgba(249, 87, 108, 0.3);
+            animation: slideInUp 0.6s ease-out 0.5s both;
+        }
+
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn:hover::before {
+            left: 100%;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px rgba(249, 87, 108, 0.4);
+        }
+
+        .btn:active {
+            transform: translateY(-1px);
+        }
+
+        .btn:disabled {
+            opacity: 0.7;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .toggle-form {
+            text-align: center;
+            margin-top: 32px;
+            animation: fadeIn 0.8s ease-out 0.6s both;
+        }
+
+        .toggle-form a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 15px;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .toggle-form a::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--secondary-gradient);
+            transition: width 0.3s ease;
+        }
+
+        .toggle-form a:hover::after {
+            width: 100%;
+        }
+
+        .toggle-form a:hover {
+            color: white;
+        }
+
+        .message {
+            padding: 16px 20px;
+            border-radius: 12px;
+            margin-bottom: 24px;
+            font-size: 14px;
+            font-weight: 500;
+            display: none;
+            position: relative;
+            backdrop-filter: blur(10px);
+            animation: slideInDown 0.4s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .error-message {
+            background: rgba(250, 112, 154, 0.2);
+            border: 1px solid rgba(250, 112, 154, 0.3);
+            color: #fff;
+        }
+
+        .success-message {
+            background: rgba(67, 233, 123, 0.2);
+            border: 1px solid rgba(67, 233, 123, 0.3);
+            color: #fff;
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top-color: #ffffff;
+            animation: spin 1s ease-in-out infinite;
+            margin-left: 8px;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .register-form {
+            display: none;
+        }
+
+        /* Enhanced Mobile Responsiveness */
+        @media (max-width: 480px) {
+            .login-container {
+                padding: 32px 24px;
+                margin: 10px;
+                max-width: calc(100vw - 20px);
+            }
+            
+            .logo h1 {
+                font-size: 28px;
+            }
+            
+            .form-title {
+                font-size: 24px;
+            }
+            
+            .form-group input {
+                padding: 14px 45px 14px 16px;
+                font-size: 16px;
+            }
+            
+            .btn {
+                padding: 16px;
+                font-size: 16px;
+            }
+        }
+
+        /* Dark mode enhancements */
+        @media (prefers-color-scheme: dark) {
+            .login-container {
+                background: rgba(26, 32, 44, 0.8);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+        }
+
+        /* Enhanced focus states for accessibility */
+        .form-group input:focus-visible,
+        .btn:focus-visible,
+        .toggle-form a:focus-visible {
+            outline: 2px solid rgba(255, 255, 255, 0.8);
+            outline-offset: 2px;
+        }
+
+        /* Improved loading state */
+        .btn-loading {
+            pointer-events: none;
+            opacity: 0.8;
+        }
+
+        .btn-loading .btn-text {
+            opacity: 0;
+        }
+
+        .btn-loading .loading {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            margin: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Floating Background Elements -->
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+    <div class="floating-element"></div>
+
+    <div class="login-container">
+        <div class="logo">
+            <div class="logo-icon">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h1>DevLearn Hub</h1>
+            <p>פלטפורמה מתקדמת לתכנות ופיתוח</p>
+        </div>
+
+        <div id="error-message" class="message error-message"></div>
+        <div id="success-message" class="message success-message"></div>
+
+        <!-- Login Form -->
+        <form id="login-form" class="login-form">
+            <h2 class="form-title">התחברות למערכת</h2>
+            
+            <div class="form-group">
+                <label for="login-username-email">שם משתמש או אימייל</label>
+                <div class="input-container">
+                    <input type="text" id="login-username-email" name="usernameOrEmail" placeholder="הכנס שם משתמש או אימייל" required>
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="login-password">סיסמה</label>
+                <div class="input-container">
+                    <input type="password" id="login-password" name="password" placeholder="הכנס את הסיסמה שלך" required>
+                    <i class="fas fa-lock input-icon"></i>
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword('login-password', this)" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; color: rgba(255,255,255,0.6); z-index: 3;"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" id="login-btn">
+                <span class="btn-text">התחבר למערכת</span>
+                <span id="login-loading" class="loading" style="display: none;"></span>
+            </button>
+
+            <div class="toggle-form">
+                <a href="#" id="show-register">אין לך חשבון? הירשם כאן בחינם</a>
+            </div>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="register-form">
+            <h2 class="form-title">הרשמה למערכת</h2>
+            
+            <div class="form-group">
+                <label for="register-username">שם משתמש</label>
+                <div class="input-container">
+                    <input type="text" id="register-username" name="username" placeholder="בחר שם משתמש ייחודי (אנגלית בלבד)" required>
+                    <i class="fas fa-user input-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="register-email">כתובת אימייל</label>
+                <div class="input-container">
+                    <input type="email" id="register-email" name="email" placeholder="הכנס כתובת אימייל תקינה" required>
+                    <i class="fas fa-envelope input-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="register-first-name">שם פרטי</label>
+                <div class="input-container">
+                    <input type="text" id="register-first-name" name="firstName" placeholder="הכנס את השם הפרטי שלך (אופציונלי)">
+                    <i class="fas fa-id-card input-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="register-last-name">שם משפחה</label>
+                <div class="input-container">
+                    <input type="text" id="register-last-name" name="lastName" placeholder="הכנס את שם המשפחה שלך (אופציונלי)">
+                    <i class="fas fa-id-card input-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="register-phone">מספר טלפון</label>
+                <div class="input-container">
+                    <input type="tel" id="register-phone" name="phone" placeholder="050-1234567 (אופציונלי)">
+                    <i class="fas fa-phone input-icon"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="register-password">סיסמה</label>
+                <div class="input-container">
+                    <input type="password" id="register-password" name="password" placeholder="בחר סיסמה (לפחות 6 תווים עם אות אחת)" required>
+                    <i class="fas fa-lock input-icon"></i>
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword('register-password', this)" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; color: rgba(255,255,255,0.6); z-index: 3;"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="confirm-password">אימות סיסמה</label>
+                <div class="input-container">
+                    <input type="password" id="confirm-password" name="confirmPassword" placeholder="הכנס שוב את הסיסמה" required>
+                    <i class="fas fa-shield-alt input-icon"></i>
+                    <i class="fas fa-eye password-toggle" onclick="togglePassword('confirm-password', this)" style="position: absolute; left: 16px; top: 50%; transform: translateY(-50%); cursor: pointer; color: rgba(255,255,255,0.6); z-index: 3;"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn" id="register-btn">
+                <span class="btn-text">הירשם למערכת</span>
+                <span id="register-loading" class="loading" style="display: none;"></span>
+            </button>
+
+            <div class="toggle-form">
+                <a href="#" id="show-login">יש לך כבר חשבון? התחבר כאן</a>
+            </div>
+        </form>
+    </div>
+
+    <script>
+        // Enhanced Form Management
+        class FormManager {
+            constructor() {
+                this.initializeElements();
+                this.bindEvents();
+                this.checkExistingAuth();
+            }
+
+            initializeElements() {
+                this.loginForm = document.getElementById('login-form');
+                this.registerForm = document.getElementById('register-form');
+                this.showRegisterLink = document.getElementById('show-register');
+                this.showLoginLink = document.getElementById('show-login');
+                this.errorMessage = document.getElementById('error-message');
+                this.successMessage = document.getElementById('success-message');
+            }
+
+            bindEvents() {
+                this.showRegisterLink.addEventListener('click', (e) => this.toggleToRegister(e));
+                this.showLoginLink.addEventListener('click', (e) => this.toggleToLogin(e));
+                this.loginForm.addEventListener('submit', (e) => this.handleLogin(e));
+                this.registerForm.addEventListener('submit', (e) => this.handleRegister(e));
+            }
+
+            toggleToRegister(e) {
+                e.preventDefault();
+                this.loginForm.style.display = 'none';
+                this.registerForm.style.display = 'block';
+                this.clearMessages();
+                this.animateFormTransition();
+            }
+
+            toggleToLogin(e) {
+                e.preventDefault();
+                this.registerForm.style.display = 'none';
+                this.loginForm.style.display = 'block';
+                this.clearMessages();
+                this.animateFormTransition();
+            }
+
+            animateFormTransition() {
+                const container = document.querySelector('.login-container');
+                container.style.transform = 'scale(0.95)';
+                setTimeout(() => {
+                    container.style.transform = 'scale(1)';
+                }, 150);
+            }
+
+            showError(message) {
+                this.errorMessage.textContent = message;
+                this.errorMessage.style.display = 'block';
+                this.successMessage.style.display = 'none';
+                this.scrollToTop();
+            }
+
+            showSuccess(message) {
+                this.successMessage.textContent = message;
+                this.successMessage.style.display = 'block';
+                this.errorMessage.style.display = 'none';
+                this.scrollToTop();
+            }
+
+            clearMessages() {
+                this.errorMessage.style.display = 'none';
+                this.successMessage.style.display = 'none';
+            }
+
+            scrollToTop() {
+                document.querySelector('.login-container').scrollIntoView({ 
+                    behavior: 'smooth', 
+                    block: 'center' 
+                });
+            }
+
+            setLoading(formType, isLoading) {
+                const btn = document.getElementById(`${formType}-btn`);
+                const loading = document.getElementById(`${formType}-loading`);
+                
+                if (isLoading) {
+                    btn.disabled = true;
+                    btn.classList.add('btn-loading');
+                    loading.style.display = 'inline-block';
+                } else {
+                    btn.disabled = false;
+                    btn.classList.remove('btn-loading');
+                    loading.style.display = 'none';
+                }
+            }
+
+            async handleLogin(e) {
+                e.preventDefault();
+                this.clearMessages();
+                this.setLoading('login', true);
+
+                const formData = new FormData(this.loginForm);
+                const loginData = {
+                    usernameOrEmail: formData.get('usernameOrEmail'),
+                    password: formData.get('password')
+                };
+
+                try {
+                    const response = await fetch('/api/login', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(loginData)
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        this.showSuccess('התחברת בהצלחה! מעביר אותך לדשבורד...');
+                        localStorage.setItem('token', data.token);
+                        localStorage.setItem('userEmail', data.user.email);
+                        localStorage.setItem('username', data.user.username);
+                        
+                        setTimeout(() => {
+                            window.location.href = '/dashboard.html';
+                        }, 1500);
+                    } else {
+                        this.showError(data.error || 'שגיאה בהתחברות');
+                    }
+                } catch (error) {
+                    this.showError('שגיאה בחיבור לשרת');
+                    console.error('Login error:', error);
+                } finally {
+                    this.setLoading('login', false);
+                }
+            }
+
+            async handleRegister(e) {
+                e.preventDefault();
+                this.clearMessages();
+                this.setLoading('register', true);
+
+                const formData = new FormData(this.registerForm);
+                const password = formData.get('password');
+                const confirmPassword = formData.get('confirmPassword');
+
+                // Enhanced validation
+                if (password !== confirmPassword) {
+                    this.showError('הסיסמאות אינן תואמות');
+                    this.setLoading('register', false);
+                    return;
+                }
+
+                if (password.length < 6 || !/[a-zA-Z]/.test(password)) {
+                    this.showError('הסיסמה חייבת להכיל לפחות 6 תווים עם אות אחת לפחות');
+                    this.setLoading('register', false);
+                    return;
+                }
+
+                const registerData = {
+                    username: formData.get('username'),
+                    email: formData.get('email'),
+                    firstName: formData.get('firstName'),
+                    lastName: formData.get('lastName'),
+                    phone: formData.get('phone'),
+                    password: password
+                };
+
+                try {
+                    const response = await fetch('/api/register', {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify(registerData)
+                    });
+
+                    const data = await response.json();
+
+                    if (response.ok) {
+                        this.showSuccess('נרשמת בהצלחה! עכשיו תוכל להתחבר');
+                        setTimeout(() => {
+                            this.registerForm.style.display = 'none';
+                            this.loginForm.style.display = 'block';
+                            document.getElementById('login-username-email').value = registerData.username;
+                            this.animateFormTransition();
+                        }, 2000);
+                    } else {
+                        this.showError(data.error || 'שגיאה בהרשמה');
+                    }
+                } catch (error) {
+                    this.showError('שגיאה בחיבור לשרת');
+                    console.error('Register error:', error);
+                } finally {
+                    this.setLoading('register', false);
+                }
+            }
+
+            checkExistingAuth() {
+                if (localStorage.getItem('token')) {
+                    window.location.href = '/dashboard.html';
+                }
+            }
+        }
+
+        // Password visibility toggle function
+        function togglePassword(inputId, toggleIcon) {
+            const passwordInput = document.getElementById(inputId);
+            const isPassword = passwordInput.type === 'password';
+            
+            passwordInput.type = isPassword ? 'text' : 'password';
+            toggleIcon.classList.toggle('fa-eye');
+            toggleIcon.classList.toggle('fa-eye-slash');
+            
+            // Add visual feedback
+            toggleIcon.style.color = isPassword ? 'white' : 'rgba(255,255,255,0.6)';
+        }
+
+        // Initialize the application
+        document.addEventListener('DOMContentLoaded', () => {
+            new FormManager();
+        });
+
+        // Enhanced keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && e.target.tagName === 'INPUT') {
+                const form = e.target.closest('form');
+                if (form) {
+                    form.dispatchEvent(new Event('submit'));
+                }
+            }
+        });
+    </script>
+</body>
+</html>

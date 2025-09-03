@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>בדיקת כפתורים - DevLearn Hub</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            direction: rtl;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5rem;
+        }
+
+        .test-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+        }
+
+        .test-button {
+            display: inline-block;
+            padding: 15px 30px;
+            margin: 10px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .test-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+        }
+
+        .test-button:active {
+            transform: translateY(-1px);
+        }
+
+        .status {
+            display: inline-block;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+            margin-left: 10px;
+        }
+
+        .status.success {
+            background: #4CAF50;
+        }
+
+        .status.error {
+            background: #f44336;
+        }
+
+        .status.testing {
+            background: #FF9800;
+        }
+
+        .result-box {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(0,0,0,0.2);
+            border-radius: 10px;
+            font-family: 'Courier New', monospace;
+            font-size: 14px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .form-test {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .form-test input {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            font-size: 16px;
+        }
+
+        .form-test input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🧪 בדיקת כל הכפתורים</h1>
+        
+        <div class="test-section">
+            <h2>📡 בדיקת חיבור לשרת</h2>
+            <button class="test-button" onclick="testServerConnection()">
+                בדוק חיבור לשרת
+            </button>
+            <span id="server-status" class="status testing">בודק...</span>
+            <div id="server-result" class="result-box" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔐 בדיקת הרשמה</h2>
+            <div class="form-test">
+                <input type="text" id="test-username" placeholder="שם משתמש לבדיקה" value="testuser123">
+                <input type="email" id="test-email" placeholder="אימייל לבדיקה" value="test@example.com">
+                <input type="text" id="test-firstName" placeholder="שם פרטי" value="טסט">
+                <input type="text" id="test-lastName" placeholder="שם משפחה" value="משתמש">
+                <input type="tel" id="test-phone" placeholder="טלפון" value="050-1234567">
+                <input type="password" id="test-password" placeholder="סיסמה" value="123456">
+                <button class="test-button" onclick="testRegistration()">
+                    בדוק הרשמה
+                </button>
+            </div>
+            <span id="register-status" class="status testing">מוכן לבדיקה</span>
+            <div id="register-result" class="result-box" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔑 בדיקת התחברות</h2>
+            <div class="form-test">
+                <input type="text" id="login-username" placeholder="שם משתמש או אימייל" value="testuser123">
+                <input type="password" id="login-password" placeholder="סיסמה" value="123456">
+                <button class="test-button" onclick="testLogin()">
+                    בדוק התחברות
+                </button>
+            </div>
+            <span id="login-status" class="status testing">מוכן לבדיקה</span>
+            <div id="login-result" class="result-box" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>📚 בדיקת קורסים</h2>
+            <button class="test-button" onclick="testCourse('docker')">Docker</button>
+            <button class="test-button" onclick="testCourse('git')">Git</button>
+            <button class="test-button" onclick="testCourse('python')">Python</button>
+            <button class="test-button" onclick="testCourse('linux')">Linux</button>
+            <span id="course-status" class="status testing">מוכן לבדיקה</span>
+            <div id="course-result" class="result-box" style="display: none;"></div>
+        </div>
+
+        <div class="test-section">
+            <h2>🔗 בדיקת ניווט</h2>
+            <a href="/" class="test-button">דף הבית</a>
+            <a href="/login.html" class="test-button">דף התחברות</a>
+            <a href="/dashboard.html" class="test-button">דשבורד</a>
+            <a href="http://localhost:8080" class="test-button" target="_blank">phpMyAdmin</a>
+        </div>
+    </div>
+
+    <script>
+        let currentToken = null;
+
+        function updateStatus(elementId, status, message) {
+            const element = document.getElementById(elementId);
+            element.className = `status ${status}`;
+            element.textContent = message;
+        }
+
+        function showResult(elementId, data) {
+            const element = document.getElementById(elementId);
+            element.style.display = 'block';
+            element.textContent = JSON.stringify(data, null, 2);
+        }
+
+        async function testServerConnection() {
+            updateStatus('server-status', 'testing', 'בודק חיבור...');
+            
+            try {
+                const response = await fetch('/health');
+                const data = await response.json();
+                
+                if (response.ok) {
+                    updateStatus('server-status', 'success', 'השרת פעיל ✅');
+                    showResult('server-result', data);
+                } else {
+                    updateStatus('server-status', 'error', 'שגיאה בשרת ❌');
+                    showResult('server-result', { error: 'Server error', status: response.status });
+                }
+            } catch (error) {
+                updateStatus('server-status', 'error', 'אין חיבור לשרת ❌');
+                showResult('server-result', { error: error.message });
+            }
+        }
+
+        async function testRegistration() {
+            updateStatus('register-status', 'testing', 'רושם משתמש...');
+            
+            const userData = {
+                username: document.getElementById('test-username').value,
+                email: document.getElementById('test-email').value,
+                firstName: document.getElementById('test-firstName').value,
+                lastName: document.getElementById('test-lastName').value,
+                phone: document.getElementById('test-phone').value,
+                password: document.getElementById('test-password').value
+            };
+
+            try {
+                const response = await fetch('/api/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(userData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    updateStatus('register-status', 'success', 'הרשמה הצליחה ✅');
+                    showResult('register-result', data);
+                } else {
+                    updateStatus('register-status', 'error', 'הרשמה נכשלה ❌');
+                    showResult('register-result', data);
+                }
+            } catch (error) {
+                updateStatus('register-status', 'error', 'שגיאת חיבור ❌');
+                showResult('register-result', { error: error.message });
+            }
+        }
+
+        async function testLogin() {
+            updateStatus('login-status', 'testing', 'מתחבר...');
+            
+            const loginData = {
+                usernameOrEmail: document.getElementById('login-username').value,
+                password: document.getElementById('login-password').value
+            };
+
+            try {
+                const response = await fetch('/api/login', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(loginData)
+                });
+
+                const data = await response.json();
+
+                if (response.ok) {
+                    currentToken = data.token;
+                    updateStatus('login-status', 'success', 'התחברות הצליחה ✅');
+                    showResult('login-result', data);
+                } else {
+                    updateStatus('login-status', 'error', 'התחברות נכשלה ❌');
+                    showResult('login-result', data);
+                }
+            } catch (error) {
+                updateStatus('login-status', 'error', 'שגיאת חיבור ❌');
+                showResult('login-result', { error: error.message });
+            }
+        }
+
+        async function testCourse(courseName) {
+            updateStatus('course-status', 'testing', `טוען קורס ${courseName}...`);
+            
+            if (!currentToken) {
+                updateStatus('course-status', 'error', 'צריך להתחבר קודם ❌');
+                showResult('course-result', { error: 'No token available. Please login first.' });
+                return;
+            }
+
+            try {
+                const response = await fetch(`/api/courses/${courseName}`, {
+                    method: 'GET',
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`,
+                        'Content-Type': 'application/json'
+                    }
+                });
+
+                if (response.ok) {
+                    const content = await response.text();
+                    updateStatus('course-status', 'success', `קורס ${courseName} נטען ✅`);
+                    showResult('course-result', { 
+                        course: courseName, 
+                        contentLength: content.length,
+                        preview: content.substring(0, 200) + '...'
+                    });
+                } else {
+                    updateStatus('course-status', 'error', `שגיאה בטעינת קורס ${courseName} ❌`);
+                    const errorData = await response.text();
+                    showResult('course-result', { error: errorData, status: response.status });
+                }
+            } catch (error) {
+                updateStatus('course-status', 'error', 'שגיאת חיבור ❌');
+                showResult('course-result', { error: error.message });
+            }
+        }
+
+        // בדיקה אוטומטית של השרת בטעינת הדף
+        window.addEventListener('load', () => {
+            testServerConnection();
+        });
+    </script>
+</body>
+</html>

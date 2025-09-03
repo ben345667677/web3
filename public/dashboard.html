@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevLearn Hub - פלטפורמת למידה מתקדמת</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --success-gradient: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --warning-gradient: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --dark-gradient: linear-gradient(135deg, #2c3e50 0%, #3498db 100%);
+            --glass-bg: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #cbd5e1;
+            --text-muted: #94a3b8;
+            --border-color: #475569;
+            --shadow-soft: 0 10px 40px rgba(0, 0, 0, 0.1);
+            --shadow-strong: 0 25px 50px rgba(0, 0, 0, 0.25);
+            --border-radius: 20px;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: all 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            direction: rtl;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Animated Background */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 20% 80%, rgba(102, 126, 234, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(118, 75, 162, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 40%, rgba(240, 147, 251, 0.1) 0%, transparent 50%);
+            z-index: -1;
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { transform: scale(1) rotate(0deg); }
+            50% { transform: scale(1.1) rotate(180deg); }
+        }
+
+        /* Header */
+        .header {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid var(--glass-border);
+            padding: 20px 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .header-content {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-section {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .logo-icon {
+            width: 50px;
+            height: 50px;
+            background: var(--primary-gradient);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+            transition: var(--transition);
+        }
+
+        .logo-icon:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+
+        .logo-icon i {
+            font-size: 24px;
+            color: white;
+        }
+
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .user-section {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 16px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 12px;
+            backdrop-filter: blur(10px);
+            transition: var(--transition);
+        }
+
+        .user-info:hover {
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            background: var(--secondary-gradient);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: white;
+        }
+
+        .logout-btn {
+            background: var(--secondary-gradient);
+            border: none;
+            color: white;
+            padding: 12px 20px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px rgba(249, 87, 108, 0.3);
+        }
+
+        .logout-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(249, 87, 108, 0.4);
+        }
+
+        /* Main Container */
+        .main-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 40px 24px;
+        }
+
+        /* Welcome Section */
+        .welcome-section {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            padding: 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+            animation: slideInUp 0.6s ease-out;
+        }
+
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: var(--primary-gradient);
+            border-radius: var(--border-radius) var(--border-radius) 0 0;
+        }
+
+        .welcome-title {
+            font-size: 36px;
+            font-weight: 900;
+            margin-bottom: 12px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-subtitle {
+            color: var(--text-secondary);
+            font-size: 18px;
+            margin-bottom: 32px;
+            font-weight: 500;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+        }
+
+        .stat-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--glass-border);
+            padding: 24px;
+            border-radius: 16px;
+            text-align: center;
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--success-gradient);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .stat-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            background: rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-number {
+            font-size: 36px;
+            font-weight: 800;
+            background: var(--success-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Courses Section */
+        .courses-section {
+            margin-bottom: 40px;
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 32px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-primary);
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -8px;
+            left: 0;
+            width: 60px;
+            height: 4px;
+            background: var(--secondary-gradient);
+            border-radius: 2px;
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 12px;
+        }
+
+        .filter-tab {
+            padding: 10px 20px;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+
+        .filter-tab:hover,
+        .filter-tab.active {
+            background: var(--primary-gradient);
+            color: white;
+            transform: translateY(-2px);
+        }
+
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 32px;
+        }
+
+        .course-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            transition: var(--transition);
+            cursor: pointer;
+            position: relative;
+            animation: fadeInUp 0.6s ease-out both;
+        }
+
+        .course-card:nth-child(1) { animation-delay: 0.1s; }
+        .course-card:nth-child(2) { animation-delay: 0.2s; }
+        .course-card:nth-child(3) { animation-delay: 0.3s; }
+        .course-card:nth-child(4) { animation-delay: 0.4s; }
+        .course-card:nth-child(5) { animation-delay: 0.5s; }
+        .course-card:nth-child(6) { animation-delay: 0.6s; }
+        .course-card:nth-child(7) { animation-delay: 0.7s; }
+        .course-card:nth-child(8) { animation-delay: 0.8s; }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .course-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-strong);
+        }
+
+        .course-header {
+            padding: 32px;
+            background: var(--primary-gradient);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .course-header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.1);
+            transform: rotate(45deg);
+            transition: var(--transition);
+        }
+
+        .course-card:hover .course-header::before {
+            right: -30%;
+        }
+
+        .course-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            display: block;
+            position: relative;
+            z-index: 2;
+        }
+
+        .course-title {
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .course-description {
+            font-size: 14px;
+            opacity: 0.9;
+            line-height: 1.6;
+            position: relative;
+            z-index: 2;
+        }
+
+        .course-content {
+            padding: 32px;
+        }
+
+        .course-progress {
+            margin-bottom: 24px;
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .progress-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+        }
+
+        .progress-percentage {
+            font-size: 14px;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--bg-secondary);
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success-gradient);
+            border-radius: 4px;
+            transition: width 0.8s ease;
+            position: relative;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .course-meta {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 24px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .course-meta span {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .start-btn {
+            width: 100%;
+            background: var(--secondary-gradient);
+            color: white;
+            border: none;
+            padding: 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .start-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .start-btn:hover::before {
+            left: 100%;
+        }
+
+        .start-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(249, 87, 108, 0.4);
+        }
+
+        /* Course Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 2000;
+            backdrop-filter: blur(8px);
+            animation: fadeIn 0.3s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .modal-content {
+            background: var(--bg-secondary);
+            margin: 2% auto;
+            width: 90%;
+            max-width: 1000px;
+            border-radius: var(--border-radius);
+            max-height: 90vh;
+            overflow: hidden;
+            box-shadow: var(--shadow-strong);
+            animation: slideInDown 0.4s ease-out;
+        }
+
+        @keyframes slideInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .modal-header {
+            background: var(--primary-gradient);
+            color: white;
+            padding: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: relative;
+        }
+
+        .modal-header::before {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .modal-title {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .close-btn {
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .close-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: rotate(90deg);
+        }
+
+        .modal-body {
+            padding: 40px;
+            max-height: calc(90vh - 140px);
+            overflow-y: auto;
+        }
+
+        /* Enhanced Markdown Styling */
+        .markdown-content {
+            line-height: 1.8;
+        }
+
+        .markdown-content h1,
+        .markdown-content h2,
+        .markdown-content h3,
+        .markdown-content h4,
+        .markdown-content h5,
+        .markdown-content h6 {
+            color: var(--text-primary);
+            margin-top: 40px;
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .markdown-content h1 {
+            font-size: 36px;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            border-bottom: 3px solid;
+            border-image: var(--primary-gradient) 1;
+            padding-bottom: 16px;
+        }
+
+        .markdown-content h2 {
+            font-size: 28px;
+            color: var(--text-primary);
+            position: relative;
+            padding-right: 20px;
+        }
+
+        .markdown-content h2::before {
+            content: '';
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 4px;
+            height: 24px;
+            background: var(--secondary-gradient);
+            border-radius: 2px;
+        }
+
+        .markdown-content h3 {
+            font-size: 22px;
+            color: var(--text-secondary);
+        }
+
+        .markdown-content p {
+            margin-bottom: 20px;
+            color: var(--text-secondary);
+            font-size: 16px;
+        }
+
+        .markdown-content code {
+            background: var(--bg-primary);
+            color: #e53e3e;
+            padding: 4px 8px;
+            border-radius: 6px;
+            font-family: 'Fira Code', 'Monaco', 'Cascadia Code', monospace;
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+        }
+
+        .markdown-content pre {
+            background: var(--bg-primary);
+            color: var(--text-secondary);
+            padding: 24px;
+            border-radius: 12px;
+            overflow-x: auto;
+            margin: 24px 0;
+            font-family: 'Fira Code', 'Monaco', 'Cascadia Code', monospace;
+            font-size: 14px;
+            line-height: 1.6;
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        .markdown-content pre::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: var(--success-gradient);
+            border-radius: 12px 12px 0 0;
+        }
+
+        .markdown-content ul,
+        .markdown-content ol {
+            margin: 20px 0;
+            padding-right: 24px;
+        }
+
+        .markdown-content li {
+            margin-bottom: 12px;
+            color: var(--text-secondary);
+            position: relative;
+        }
+
+        .markdown-content ul li::before {
+            content: '▶';
+            color: var(--secondary-gradient);
+            position: absolute;
+            right: -20px;
+            top: 0;
+        }
+
+        .markdown-content blockquote {
+            border-right: 4px solid;
+            border-image: var(--warning-gradient) 1;
+            background: var(--glass-bg);
+            padding: 20px 24px;
+            margin: 24px 0;
+            border-radius: 0 12px 12px 0;
+            backdrop-filter: blur(10px);
+        }
+
+        .markdown-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 24px 0;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .markdown-content th,
+        .markdown-content td {
+            padding: 16px 20px;
+            text-align: right;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .markdown-content th {
+            background: var(--glass-bg);
+            font-weight: 700;
+            color: var(--text-primary);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            font-size: 14px;
+        }
+
+        .markdown-content td {
+            color: var(--text-secondary);
+        }
+
+        /* Loading States */
+        .loading-spinner {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 300px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 4px solid var(--glass-border);
+            border-top: 4px solid;
+            border-image: var(--primary-gradient) 1;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .header-content {
+                padding: 0 16px;
+                flex-direction: column;
+                gap: 16px;
+            }
+
+            .main-container {
+                padding: 24px 16px;
+            }
+
+            .welcome-section {
+                padding: 24px;
+            }
+
+            .welcome-title {
+                font-size: 28px;
+            }
+
+            .courses-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .modal-content {
+                margin: 5% auto;
+                width: 95%;
+            }
+
+            .modal-body {
+                padding: 24px;
+            }
+
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+
+            .filter-tabs {
+                flex-wrap: wrap;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .course-card {
+                min-width: unset;
+            }
+            
+            .courses-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+        }
+
+        /* Accessibility improvements */
+        @media (prefers-reduced-motion: reduce) {
+            * {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+
+        /* Focus states for keyboard navigation */
+        .course-card:focus,
+        .start-btn:focus,
+        .logout-btn:focus,
+        .close-btn:focus {
+            outline: 2px solid var(--secondary-gradient);
+            outline-offset: 2px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="logo-text">DevLearn Hub</div>
+            </div>
+            <div class="user-section">
+                <div class="user-info">
+                    <div class="user-avatar" id="user-avatar">U</div>
+                    <span id="user-email">משתמש</span>
+                </div>
+                <button class="logout-btn" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>התנתק</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Welcome Section -->
+        <div class="welcome-section">
+            <h1 class="welcome-title">ברוך הבא לפלטפורמת DevLearn Hub</h1>
+            <p class="welcome-subtitle">התחל את המסע שלך בעולם הפיתוח והתכנות עם הקורסים המקצועיים והמתקדמים שלנו</p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">8</div>
+                    <div class="stat-label">קורסים זמינים</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0</div>
+                    <div class="stat-label">קורסים שהושלמו</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">0%</div>
+                    <div class="stat-label">התקדמות כללית</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">∞</div>
+                    <div class="stat-label">אפשרויות קריירה</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Courses Section -->
+        <div class="courses-section">
+            <div class="section-header">
+                <h2 class="section-title">הקורסים שלנו</h2>
+                <div class="filter-tabs">
+                    <div class="filter-tab active" data-filter="all">הכל</div>
+                    <div class="filter-tab" data-filter="beginner">מתחילים</div>
+                    <div class="filter-tab" data-filter="intermediate">מתקדמים</div>
+                    <div class="filter-tab" data-filter="advanced">מומחים</div>
+                </div>
+            </div>
+            
+            <div class="courses-grid">
+                <!-- Docker Course -->
+                <div class="course-card" onclick="openCourse('docker')" data-level="intermediate" tabindex="0">
+                    <div class="course-header">
+                        <div class="course-icon">🐳</div>
+                        <div class="course-title">Docker</div>
+                        <div class="course-description">למד כיצד להשתמש ב-Docker לקונטיינריזציה ופריסה של אפליקציות בצורה מקצועית</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-progress">
+                            <div class="progress-header">
+                                <span class="progress-label">התקדמות</span>
+                                <span class="progress-percentage">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-book"></i> 15 שיעורים</span>
+                            <span><i class="fas fa-clock"></i> 4 שעות</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <button class="start-btn">התחל ללמוד</button>
+                    </div>
+                </div>
+
+                <!-- Git Course -->
+                <div class="course-card" onclick="openCourse('git')" data-level="beginner" tabindex="0">
+                    <div class="course-header">
+                        <div class="course-icon">📚</div>
+                        <div class="course-title">Git & GitHub</div>
+                        <div class="course-description">שלוט בניהול קוד ושיתוף פעולה עם Git ו-GitHub ברמה מקצועית</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-progress">
+                            <div class="progress-header">
+                                <span class="progress-label">התקדמות</span>
+                                <span class="progress-percentage">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-book"></i> 12 שיעורים</span>
+                            <span><i class="fas fa-clock"></i> 3 שעות</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <button class="start-btn">התחל ללמוד</button>
+                    </div>
+                </div>
+
+                <!-- Python Course -->
+                <div class="course-card" onclick="openCourse('python')" data-level="beginner" tabindex="0">
+                    <div class="course-header">
+                        <div class="course-icon">🐍</div>
+                        <div class="course-title">Python</div>
+                        <div class="course-description">למד את שפת התכנות הפופולרית ביותר לפיתוח ומדעי נתונים</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-progress">
+                            <div class="progress-header">
+                                <span class="progress-label">התקדמות</span>
+                                <span class="progress-percentage">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-book"></i> 20 שיעורים</span>
+                            <span><i class="fas fa-clock"></i> 6 שעות</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <button class="start-btn">התחל ללמוד</button>
+                    </div>
+                </div>
+
+                <!-- Linux Course -->
+                <div class="course-card" onclick="openCourse('linux')" data-level="intermediate" tabindex="0">
+                    <div class="course-header">
+                        <div class="course-icon">🐧</div>
+                        <div class="course-title">Linux</div>
+                        <div class="course-description">השלט במערכת הפעלה Linux ופקודות שורת הפקודה ברמה מתקדמת</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-progress">
+                            <div class="progress-header">
+                                <span class="progress-label">התקדמות</span>
+                                <span class="progress-percentage">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-book"></i> 18 שיעורים</span>
+                            <span><i class="fas fa-clock"></i> 5 שעות</span>
+                            <span><i class="fas fa-star"></i> 4.7</span>
+                        </div>
+                        <button class="start-btn">התחל ללמוד</button>
+                    </div>
+                </div>
+
+                <!-- Testing Course -->
+                <div class="course-card" onclick="openCourse('testing')" data-level="intermediate" tabindex="0">
+                    <div class="course-header">
+                        <div class="course-icon">🧪</div>
+                        <div class="course-title">בדיקות תוכנה</div>
+                        <div class="course-description">למד כיצד לכתוב בדיקות איכותיות ולהבטיח איכות קוד גבוהה</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-progress">
+                            <div class="progress-header">
+                                <span class="progress-label">התקדמות</span>
+                                <span class="progress-percentage">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-book"></i> 16 שיעורים</span>
+                            <span><i class="fas fa-clock"></i> 4.5 שעות</span>
+                            <span><i class="fas fa-star"></i> 4.8</span>
+                        </div>
+                        <button class="start-btn">התחל ללמוד</button>
+                    </div>
+                </div>
+
+                <!-- CI/CD Course -->
+                <div class="course-card" onclick="openCourse('cicd')" data-level="advanced" tabindex="0">
+                    <div class="course-header">
+                        <div class="course-icon">🚀</div>
+                        <div class="course-title">CI/CD</div>
+                        <div class="course-description">אוטומציה מתקדמת של פריסה ואינטגרציה רציפה</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-progress">
+                            <div class="progress-header">
+                                <span class="progress-label">התקדמות</span>
+                                <span class="progress-percentage">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-book"></i> 14 שיעורים</span>
+                            <span><i class="fas fa-clock"></i> 4 שעות</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <button class="start-btn">התחל ללמוד</button>
+                    </div>
+                </div>
+
+                <!-- DevOps Course -->
+                <div class="course-card" onclick="openCourse('devops')" data-level="advanced" tabindex="0">
+                    <div class="course-header">
+                        <div class="course-icon">⚙️</div>
+                        <div class="course-title">DevOps</div>
+                        <div class="course-description">שילוב מתקדם של פיתוח ותפעול למחזור חיים יעיל</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-progress">
+                            <div class="progress-header">
+                                <span class="progress-label">התקדמות</span>
+                                <span class="progress-percentage">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-book"></i> 22 שיעורים</span>
+                            <span><i class="fas fa-clock"></i> 7 שעות</span>
+                            <span><i class="fas fa-star"></i> 4.9</span>
+                        </div>
+                        <button class="start-btn">התחל ללמוד</button>
+                    </div>
+                </div>
+
+                <!-- Cloud Computing Course -->
+                <div class="course-card" onclick="openCourse('cloud-computing')" data-level="advanced" tabindex="0">
+                    <div class="course-header">
+                        <div class="course-icon">☁️</div>
+                        <div class="course-title">עיבוד ענן</div>
+                        <div class="course-description">למד על AWS, Azure, GCP ושירותי ענן מתקדמים ברמה מקצועית</div>
+                    </div>
+                    <div class="course-content">
+                        <div class="course-progress">
+                            <div class="progress-header">
+                                <span class="progress-label">התקדמות</span>
+                                <span class="progress-percentage">0%</span>
+                            </div>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 0%"></div>
+                            </div>
+                        </div>
+                        <div class="course-meta">
+                            <span><i class="fas fa-book"></i> 25 שיעורים</span>
+                            <span><i class="fas fa-clock"></i> 8 שעות</span>
+                            <span><i class="fas fa-star"></i> 5.0</span>
+                        </div>
+                        <button class="start-btn">התחל ללמוד</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Course Content Modal -->
+    <div id="course-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modal-title">קורס</h2>
+                <button class="close-btn" onclick="closeCourse()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div id="course-content" class="markdown-content">
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    <script>
+        // Enhanced Dashboard Management
+        class DashboardManager {
+            constructor() {
+                this.initializeAuth();
+                this.initializeUser();
+                this.initializeFilters();
+                this.initializeKeyboardNavigation();
+            }
+
+            async initializeAuth() {
+                const token = localStorage.getItem('token');
+                if (!token) {
+                    window.location.href = '/login.html';
+                    return;
+                }
+
+                // Verify token with server
+                try {
+                    const response = await fetch('/api/profile', {
+                        method: 'GET',
+                        headers: {
+                            'Authorization': `Bearer ${token}`,
+                            'Content-Type': 'application/json'
+                        }
+                    });
+
+                    if (!response.ok) {
+                        // Token is invalid, redirect to login
+                        localStorage.removeItem('token');
+                        localStorage.removeItem('userEmail');
+                        localStorage.removeItem('username');
+                        window.location.href = '/login.html';
+                        return;
+                    }
+                } catch (error) {
+                    console.error('Auth check error:', error);
+                    // On error, redirect to login
+                    window.location.href = '/login.html';
+                    return;
+                }
+            }
+
+            initializeUser() {
+                const userEmail = localStorage.getItem('userEmail');
+                const username = localStorage.getItem('username');
+                
+                if (userEmail) {
+                    document.getElementById('user-email').textContent = username || userEmail;
+                    const avatar = document.getElementById('user-avatar');
+                    avatar.textContent = (username || userEmail).charAt(0).toUpperCase();
+                }
+            }
+
+            initializeFilters() {
+                const filterTabs = document.querySelectorAll('.filter-tab');
+                const courseCards = document.querySelectorAll('.course-card');
+
+                filterTabs.forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        // Remove active class from all tabs
+                        filterTabs.forEach(t => t.classList.remove('active'));
+                        // Add active class to clicked tab
+                        tab.classList.add('active');
+
+                        const filter = tab.getAttribute('data-filter');
+                        
+                        courseCards.forEach(card => {
+                            if (filter === 'all') {
+                                card.style.display = 'block';
+                                setTimeout(() => {
+                                    card.style.opacity = '1';
+                                    card.style.transform = 'translateY(0)';
+                                }, 10);
+                            } else {
+                                const cardLevel = card.getAttribute('data-level');
+                                if (cardLevel === filter) {
+                                    card.style.display = 'block';
+                                    setTimeout(() => {
+                                        card.style.opacity = '1';
+                                        card.style.transform = 'translateY(0)';
+                                    }, 10);
+                                } else {
+                                    card.style.opacity = '0';
+                                    card.style.transform = 'translateY(20px)';
+                                    setTimeout(() => {
+                                        card.style.display = 'none';
+                                    }, 300);
+                                }
+                            }
+                        });
+                    });
+                });
+            }
+
+            initializeKeyboardNavigation() {
+                document.addEventListener('keydown', (e) => {
+                    if (e.key === 'Escape') {
+                        this.closeCourse();
+                    }
+                });
+
+                // Add keyboard support for course cards
+                const courseCards = document.querySelectorAll('.course-card');
+                courseCards.forEach(card => {
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            card.click();
+                        }
+                    });
+                });
+            }
+
+            logout() {
+                localStorage.removeItem('token');
+                localStorage.removeItem('userEmail');
+                localStorage.removeItem('username');
+                window.location.href = '/login.html';
+            }
+
+            async openCourse(courseName) {
+                const modal = document.getElementById('course-modal');
+                const modalTitle = document.getElementById('modal-title');
+                const courseContent = document.getElementById('course-content');
+                
+                // Course titles mapping
+                const courseTitles = {
+                    'docker': 'Docker - קונטיינריזציה מתקדמת',
+                    'git': 'Git & GitHub - ניהול קוד מקצועי',
+                    'python': 'Python - תכנות ומדעי נתונים',
+                    'linux': 'Linux - מערכת הפעלה מתקדמת',
+                    'testing': 'בדיקות תוכנה - איכות וביצועים',
+                    'cicd': 'CI/CD - אוטומציה מתקדמת',
+                    'devops': 'DevOps - שילוב פיתוח ותפעול',
+                    'cloud-computing': 'עיבוד ענן - טכנולוגיות מתקדמות'
+                };
+
+                modalTitle.textContent = courseTitles[courseName] || courseName;
+                modal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                
+                // Show loading
+                courseContent.innerHTML = `
+                    <div class="loading-spinner">
+                        <div class="spinner"></div>
+                    </div>
+                `;
+
+                try {
+                    const response = await fetch(`/api/courses/${courseName}`, {
+                        headers: {
+                            'Authorization': `Bearer ${localStorage.getItem('token')}`
+                        }
+                    });
+
+                    if (response.ok) {
+                        const content = await response.text();
+                        courseContent.innerHTML = marked.parse(content);
+                        
+                        // Add smooth scroll to top
+                        courseContent.scrollTop = 0;
+                    } else {
+                        courseContent.innerHTML = '<p style="text-align: center; color: var(--text-secondary); padding: 40px;">שגיאה בטעינת התוכן</p>';
+                    }
+                } catch (error) {
+                    courseContent.innerHTML = '<p style="text-align: center; color: var(--text-secondary); padding: 40px;">שגיאה בחיבור לשרת</p>';
+                    console.error('Error loading course:', error);
+                }
+            }
+
+            closeCourse() {
+                const modal = document.getElementById('course-modal');
+                modal.style.display = 'none';
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Global functions for backward compatibility
+        function logout() {
+            dashboardManager.logout();
+        }
+
+        function openCourse(courseName) {
+            dashboardManager.openCourse(courseName);
+        }
+
+        function closeCourse() {
+            dashboardManager.closeCourse();
+        }
+
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('course-modal');
+            if (event.target === modal) {
+                closeCourse();
+            }
+        }
+
+        // Initialize dashboard when DOM is loaded
+        let dashboardManager;
+        document.addEventListener('DOMContentLoaded', () => {
+            dashboardManager = new DashboardManager();
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navigation Test - DevLearn Hub</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 40px;
+            direction: rtl;
+        }
+        
+        .test-container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.1);
+            padding: 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(20px);
+        }
+        
+        h1 {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .test-section {
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+        }
+        
+        .test-link {
+            display: inline-block;
+            padding: 12px 24px;
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            text-decoration: none;
+            border-radius: 8px;
+            margin: 8px;
+            transition: all 0.3s ease;
+        }
+        
+        .test-link:hover {
+            background: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+        
+        .status {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-right: 10px;
+        }
+        
+        .status.working {
+            background: #4CAF50;
+        }
+        
+        .status.testing {
+            background: #FF9800;
+        }
+    </style>
+</head>
+<body>
+    <div class="test-container">
+        <h1>🧪 DevLearn Hub - Navigation Test</h1>
+        
+        <div class="test-section">
+            <h2>📄 Main Pages</h2>
+            <p>בדיקת כל הדפים הראשיים של המערכת:</p>
+            <a href="/" class="test-link">🏠 דף הבית (index.html)</a>
+            <a href="/login.html" class="test-link">🔐 התחברות</a>
+            <a href="/dashboard.html" class="test-link">📊 דשבורד (דורש התחברות)</a>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔧 API Endpoints</h2>
+            <p>בדיקת נקודות הגישה לAPI:</p>
+            <div>
+                <span class="status working">✅</span>
+                <strong>POST /api/register</strong> - הרשמת משתמש חדש
+            </div>
+            <div>
+                <span class="status working">✅</span>
+                <strong>POST /api/login</strong> - התחברות משתמש
+            </div>
+            <div>
+                <span class="status working">✅</span>
+                <strong>POST /api/logout</strong> - התנתקות
+            </div>
+            <div>
+                <span class="status working">✅</span>
+                <strong>GET /api/profile</strong> - פרופיל משתמש
+            </div>
+            <div>
+                <span class="status working">✅</span>
+                <strong>GET /api/courses/:course</strong> - תוכן קורסים
+            </div>
+            <div>
+                <span class="status working">✅</span>
+                <strong>GET /health</strong> - בדיקת תקינות השרת
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>📚 Course Content</h2>
+            <p>בדיקת גישה לתוכן הקורסים (דורש התחברות):</p>
+            <a href="/api/courses/docker" class="test-link">🐳 Docker</a>
+            <a href="/api/courses/git" class="test-link">📚 Git & GitHub</a>
+            <a href="/api/courses/python" class="test-link">🐍 Python</a>
+            <a href="/api/courses/linux" class="test-link">🐧 Linux</a>
+            <a href="/api/courses/testing" class="test-link">🧪 Testing</a>
+            <a href="/api/courses/cicd" class="test-link">🚀 CI/CD</a>
+            <a href="/api/courses/devops" class="test-link">⚙️ DevOps</a>
+            <a href="/api/courses/cloud-computing" class="test-link">☁️ Cloud Computing</a>
+        </div>
+        
+        <div class="test-section">
+            <h2>🔐 Security Features</h2>
+            <ul style="text-align: right;">
+                <li><span class="status working">✅</span> דרישות סיסמה מופחתות: 6 תווים + אות אחת</li>
+                <li><span class="status working">✅</span> כפתור הצגת סיסמה בהתחברות והרשמה</li>
+                <li><span class="status working">✅</span> בדיקת ייחודיות שם משתמש ואימייל</li>
+                <li><span class="status working">✅</span> הגנה מפני SQL injection</li>
+                <li><span class="status working">✅</span> Rate limiting על נקודות רגישות</li>
+                <li><span class="status working">✅</span> JWT session management</li>
+            </ul>
+        </div>
+        
+        <div class="test-section">
+            <h2>🗄️ Database Tables</h2>
+            <p>טבלאות במסד הנתונים:</p>
+            <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 15px;">
+                <div><span class="status working">✅</span> users</div>
+                <div><span class="status working">✅</span> user_sessions</div>
+                <div><span class="status working">✅</span> user_preferences</div>
+                <div><span class="status working">✅</span> user_progress</div>
+                <div><span class="status working">✅</span> user_achievements</div>
+                <div><span class="status working">✅</span> course_reviews</div>
+                <div><span class="status working">✅</span> password_reset_tokens</div>
+                <div><span class="status working">✅</span> email_verification_tokens</div>
+                <div><span class="status working">✅</span> system_logs</div>
+            </div>
+        </div>
+        
+        <div class="test-section">
+            <h2>📱 External Services</h2>
+            <p>שירותים חיצוניים:</p>
+            <a href="http://localhost:8080" class="test-link" target="_blank">🗄️ phpMyAdmin (פורט 8080)</a>
+            <a href="/health" class="test-link">💓 Health Check</a>
+        </div>
+        
+        <div class="test-section">
+            <h2>🧪 Test Instructions</h2>
+            <ol style="text-align: right; line-height: 1.8;">
+                <li>לחץ על "דף הבית" - אמור להפנות לדף התחברות</li>
+                <li>לחץ על "התחברות" - אמור לפתוח דף התחברות מעוצב</li>
+                <li>נסה להירשם עם שם משתמש, אימייל וסיסמה של 6 תווים עם אות</li>
+                <li>בדוק את כפתור הצגת הסיסמה (עין)</li>
+                <li>אחרי הרשמה מוצלחת, התחבר עם הפרטים</li>
+                <li>בדשבורד, נסה לפתוח קורס ולראות את התוכן</li>
+                <li>בדוק את phpMyAdmin לראות את הנתונים במסד</li>
+            </ol>
+        </div>
+        
+        <div style="text-align: center; margin-top: 40px;">
+            <a href="/login.html" class="test-link" style="font-size: 18px; padding: 16px 32px;">
+                🚀 התחל את הבדיקה - עבור לדף התחברות
+            </a>
+        </div>
+    </div>
+</body>
+</html>

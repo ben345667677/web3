@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DevLearn Hub - Complete Learning Platform for Beginners</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: #f8f9fa;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+            text-decoration: none;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-menu a:hover {
+            opacity: 0.8;
+        }
+
+        .main-container {
+            margin-top: 80px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 250px 1fr;
+            gap: 2rem;
+        }
+
+        .sidebar {
+            background: white;
+            border-radius: 10px;
+            padding: 1.5rem;
+            height: fit-content;
+            position: sticky;
+            top: 100px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar h3 {
+            color: #667eea;
+            margin-bottom: 1rem;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 0.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar li {
+            margin-bottom: 0.5rem;
+        }
+
+        .sidebar a {
+            color: #555;
+            text-decoration: none;
+            display: block;
+            padding: 0.5rem;
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+
+        .sidebar a:hover, .sidebar a.active {
+            background: #667eea;
+            color: white;
+        }
+
+        .content {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .hero {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .course-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            padding: 2rem;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 1px solid #e9ecef;
+        }
+
+        .course-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+        }
+
+        .course-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+
+        .course-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        .course-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .course-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: 500;
+            transition: transform 0.3s;
+        }
+
+        .course-btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .markdown-content {
+            display: none;
+        }
+
+        .markdown-content.active {
+            display: block;
+        }
+
+        .markdown-content h1, .markdown-content h2, .markdown-content h3 {
+            color: #333;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .markdown-content h1 {
+            border-bottom: 3px solid #667eea;
+            padding-bottom: 0.5rem;
+        }
+
+        .markdown-content h2 {
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 0.3rem;
+        }
+
+        .markdown-content code {
+            background: #f8f9fa;
+            padding: 0.2rem 0.4rem;
+            border-radius: 3px;
+            font-family: 'Courier New', monospace;
+            color: #e83e8c;
+        }
+
+        .markdown-content pre {
+            background: #2d3748;
+            color: #e2e8f0;
+            padding: 1rem;
+            border-radius: 5px;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .markdown-content pre code {
+            background: none;
+            padding: 0;
+            color: inherit;
+        }
+
+        .markdown-content blockquote {
+            border-left: 4px solid #667eea;
+            padding-left: 1rem;
+            margin: 1rem 0;
+            background: #f8f9ff;
+            padding: 1rem;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .markdown-content ul, .markdown-content ol {
+            margin-left: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .markdown-content li {
+            margin-bottom: 0.5rem;
+        }
+
+        .back-btn {
+            background: #6c757d;
+            color: white;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-bottom: 1rem;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .back-btn:hover {
+            background: #5a6268;
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                grid-template-columns: 1fr;
+                margin-top: 80px;
+            }
+            
+            .sidebar {
+                position: static;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .course-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="nav-container">
+            <a href="#" class="logo" onclick="showHome()">🚀 DevLearn Hub</a>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#" onclick="showHome()">Home</a></li>
+                    <li><a href="#" onclick="showCourse('docker')">Docker</a></li>
+                    <li><a href="#" onclick="showCourse('git')">Git</a></li>
+                    <li><a href="#" onclick="showCourse('python')">Python</a></li>
+                    <li><a href="#" onclick="showCourse('linux')">Linux</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <div class="main-container">
+        <aside class="sidebar">
+            <div id="sidebar-content">
+                <h3>📚 Learning Paths</h3>
+                <ul>
+                    <li><a href="#" onclick="showHome()" class="active">🏠 Home</a></li>
+                    <li><a href="#" onclick="showCourse('docker')">🐳 Docker</a></li>
+                    <li><a href="#" onclick="showCourse('git')">📱 Git</a></li>
+                    <li><a href="#" onclick="showCourse('python')">🐍 Python</a></li>
+                    <li><a href="#" onclick="showCourse('linux')">🐧 Linux</a></li>
+                </ul>
+            </div>
+        </aside>
+
+        <main class="content">
+            <div id="home-content">
+                <div class="hero">
+                    <h1>Welcome to DevLearn Hub</h1>
+                    <p>Your complete learning platform for mastering essential development tools and technologies</p>
+                </div>
+
+                <div class="course-grid">
+                    <div class="course-card">
+                        <span class="course-icon">🐳</span>
+                        <h3>Docker Mastery</h3>
+                        <p>Learn containerization from basics to advanced deployment strategies. Master Docker containers, images, and orchestration.</p>
+                        <a href="#" class="course-btn" onclick="showCourse('docker')">Start Learning Docker</a>
+                    </div>
+
+                    <div class="course-card">
+                        <span class="course-icon">📱</span>
+                        <h3>Git & GitHub</h3>
+                        <p>Master version control with Git and collaborative development with GitHub. Learn branching, merging, and best practices.</p>
+                        <a href="#" class="course-btn" onclick="showCourse('git')">Start Learning Git</a>
+                    </div>
+
+                    <div class="course-card">
+                        <span class="course-icon">🐍</span>
+                        <h3>Python Programming</h3>
+                        <p>From basics to advanced Python programming. Learn syntax, data structures, OOP, and popular frameworks.</p>
+                        <a href="#" class="course-btn" onclick="showCourse('python')">Start Learning Python</a>
+                    </div>
+
+                    <div class="course-card">
+                        <span class="course-icon">🐧</span>
+                        <h3>Linux Systems</h3>
+                        <p>Master Linux command line, system administration, and server management. Essential skills for developers.</p>
+                        <a href="#" class="course-btn" onclick="showCourse('linux')">Start Learning Linux</a>
+                    </div>
+                </div>
+
+                <div style="background: #f8f9ff; padding: 2rem; border-radius: 10px; margin-top: 2rem;">
+                    <h2>🎯 Why Choose DevLearn Hub?</h2>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; margin-top: 1rem;">
+                        <div>
+                            <h4>📝 Comprehensive Content</h4>
+                            <p>Step-by-step tutorials with practical examples and real-world projects.</p>
+                        </div>
+                        <div>
+                            <h4>🚀 Beginner Friendly</h4>
+                            <p>No prior experience required. Start from absolute basics and progress gradually.</p>
+                        </div>
+                        <div>
+                            <h4>💻 Hands-on Practice</h4>
+                            <p>Interactive exercises and projects to reinforce your learning.</p>
+                        </div>
+                        <div>
+                            <h4>🔄 Regular Updates</h4>
+                            <p>Content is regularly updated to reflect the latest industry practices.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Markdown content containers will be loaded here -->
+            <div id="course-content" class="markdown-content"></div>
+        </main>
+    </div>
+
+    <script>
+        function showHome() {
+            document.getElementById('home-content').style.display = 'block';
+            document.getElementById('course-content').style.display = 'none';
+            updateSidebarActive('home');
+        }
+
+        function showCourse(course) {
+            document.getElementById('home-content').style.display = 'none';
+            document.getElementById('course-content').style.display = 'block';
+            loadCourseContent(course);
+            updateSidebarActive(course);
+        }
+
+        function updateSidebarActive(course) {
+            const links = document.querySelectorAll('.sidebar a');
+            links.forEach(link => link.classList.remove('active'));
+            
+            if (course === 'home') {
+                document.querySelector('.sidebar a[onclick="showHome()"]').classList.add('active');
+            } else {
+                document.querySelector(`.sidebar a[onclick="showCourse('${course}')"]`).classList.add('active');
+            }
+        }
+
+        async function loadCourseContent(course) {
+            try {
+                const response = await fetch(`${course}/index.md`);
+                const markdown = await response.text();
+                document.getElementById('course-content').innerHTML = 
+                    `<a href="#" class="back-btn" onclick="showHome()">← Back to Home</a>` +
+                    convertMarkdownToHTML(markdown);
+            } catch (error) {
+                document.getElementById('course-content').innerHTML = 
+                    `<a href="#" class="back-btn" onclick="showHome()">← Back to Home</a>
+                    <h1>Course content is being loaded...</h1>
+                    <p>The ${course} course content will be available shortly.</p>`;
+            }
+        }
+
+        function convertMarkdownToHTML(markdown) {
+            // Simple markdown to HTML conversion
+            return markdown
+                .replace(/^# (.*$)/gim, '<h1>$1</h1>')
+                .replace(/^## (.*$)/gim, '<h2>$1</h2>')
+                .replace(/^### (.*$)/gim, '<h3>$1</h3>')
+                .replace(/^\> (.*$)/gim, '<blockquote>$1</blockquote>')
+                .replace(/\*\*(.*)\*\*/gim, '<strong>$1</strong>')
+                .replace(/\*(.*)\*/gim, '<em>$1</em>')
+                .replace(/`([^`]+)`/gim, '<code>$1</code>')
+                .replace(/```([^```]+)```/gim, '<pre><code>$1</code></pre>')
+                .replace(/^\* (.*$)/gim, '<ul><li>$1</li></ul>')
+                .replace(/^\d+\. (.*$)/gim, '<ol><li>$1</li></ol>')
+                .replace(/\n/gim, '<br>');
+        }
+
+        // Initialize page
+        showHome();
+    </script>
+</body>
+</html>
